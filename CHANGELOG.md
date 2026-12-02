@@ -28,6 +28,7 @@ Section Order:
 
 <!-- Your changes go here -->
 
+- [FIX] Tests against the Alliance Auth 6 pre-release: the extra `tests-allianceauth-development` no longer installs `allianceauth-discordbot` and `aa-discordnotify`, as in aa-example. Both require `allianceauth<6`, so pip installed discordbot 0.5.3 without `aadiscordbot.tasks.send_message`; the Discord tests that need them are skipped instead of failing
 - [ADD] Optional extra `tests-allianceauth-development` (test packages plus the Alliance Auth 6 pre-release) with separate test settings `testauth.settings.development` for the tox environment `allianceauth-development` and `make tox-tests-development`; a non-blocking CI job "AA Development" runs it on Python 3.13 and 3.14.
 - [FIX] Compatibility with Alliance Auth 6 (pre-release): the `eveonline` migration dependencies of `0001_initial` and `0001_init_v2` now point to `0019_v5squash` (Alliance Auth 6 removed the older `eveonline` migrations, `0019_v5squash` exists in Alliance Auth 5 as well). Works with Alliance Auth 5 and 6.
 - [FIX] Tests against the Alliance Auth 6 pre-release: `testauth/settings/development/local.py` also gives each test run its own random cache `KEY_PREFIX`, as `testauth/settings/local.py` does.
