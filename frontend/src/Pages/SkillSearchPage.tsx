@@ -2,16 +2,16 @@
 import React, { useMemo } from "react";
 
 // Third Party
-import { BaseSectionHeader, BaseTable, formatNumber, OwnerPortrait } from "aa-geuthur-react";
+import { BaseSectionHeader, BaseTable, formatNumber, OwnerPortrait, useUserData } from "aa-geuthur-react";
 import type { BaseColumnDef } from "aa-geuthur-react";
 import { Search } from "lucide-react";
-import { useQueryState } from "nuqs";
+import { parseAsBoolean, useQueryState } from "nuqs";
 import { Badge, Card, Form, InputGroup, Spinner } from "react-bootstrap";
 import { useTranslation } from "react-i18next";
 
 // AA Skillfarm
 import { SKILL_SEARCH_MIN_LENGTH } from "@/Api/calls/skills";
-import type { SkillCharacterSchema } from "@/Api/schema";
+import type { SkillCharacterSchema, UserData } from "@/Api/schema";
 import { CopyButton } from "@/Components/General";
 import { useDebouncedValue, useSkillSearch } from "@/Components/SkillSearch/Hooks";
 
@@ -21,10 +21,15 @@ import styles from "@/Styles/modules/SkillSearchPage.module.css";
 export const SkillSearchPage: React.FC = () => {
   const { t } = useTranslation();
   const [input, setInput] = useQueryState("q", { defaultValue: "" });
+  const [showAll, setShowAll] = useQueryState("all", parseAsBoolean.withDefault(false));
+  const { data: userData } = useUserData<UserData>();
+  // Only users who may see more than their own characters get the switch
+  const canSeeOthers = Boolean(userData?.user.is_admin || userData?.user.has_corp_access);
+  const onlyOwn = !(canSeeOthers && showAll);
   const query = useDebouncedValue(input.trim());
   const isQueryLongEnough = query.length >= SKILL_SEARCH_MIN_LENGTH;
 
-  const { data, isFetching, isError, error } = useSkillSearch(query);
+  const { data, isFetching, isError, error } = useSkillSearch(query, onlyOwn);
   const result = isQueryLongEnough ? data : undefined;
   const characterCount = result?.skills.reduce((sum, skill) => sum + skill.characters.length, 0) ?? 0;
 
@@ -100,7 +105,8 @@ export const SkillSearchPage: React.FC = () => {
 
       <Card className="mt-3 rounded">
         <Card.Body className="p-3">
-          <div className={`${styles["search-box"]} mb-4`}>
+          <div className="d-flex flex-wrap align-items-center gap-3 mb-4">
+          <div className={styles["search-box"]}>
             <InputGroup>
               <InputGroup.Text className="bg-dark border-secondary text-secondary">
                 {isFetching ? <Spinner animation="border" size="sm" /> : <Search size={16} />}
@@ -115,12 +121,22 @@ export const SkillSearchPage: React.FC = () => {
               />
             </InputGroup>
           </div>
+          {canSeeOthers && (
+            <Form.Check
+              type="switch"
+              id="skill-search-only-own"
+              label={t("Only my characters")}
+              checked={onlyOwn}
+              onChange={(e) => setShowAll(e.target.checked ? null : true)}
+            />
+          )}
+          </div>
 
           {!isQueryLongEnough && (
             <div className={`${styles["muted-text"]} text-center py-5`}>
               <Search size={48} className="mb-3 opacity-50" />
               <p className="mb-0">
-                {t("Enter at least {{min}} letters of a skill to see which of your visible characters have it and at which level.", {
+                {t("Enter at least {{min}} letters of a skill to see which of your characters have it and at which level.", {
                   min: SKILL_SEARCH_MIN_LENGTH,
                 })}
               </p>
@@ -133,7 +149,7 @@ export const SkillSearchPage: React.FC = () => {
 
           {result && result.skills.length === 0 && (
             <div className={`${styles["muted-text"]} text-center py-5`}>
-              {t("None of your visible characters has a skill with this name.")}
+              {t("None of your characters has a skill with this name.")}
             </div>
           )}
 

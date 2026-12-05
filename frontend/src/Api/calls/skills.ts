@@ -12,12 +12,12 @@ export const SKILL_SEARCH_MIN_LENGTH = 3;
 
 /** Query keys of the skill search. */
 export const skillsQueryKeys = {
-  search: (query: string) => ["skillSearch", query] as const,
+  search: (query: string, onlyOwn: boolean) => ["skillSearch", query, onlyOwn] as const,
 };
 
-export async function searchSkills(query: string): Promise<SkillSearchResponse> {
+export async function searchSkills(query: string, onlyOwn = true): Promise<SkillSearchResponse> {
   const { data, error } = await apiClient.GET(`${API_BASE}/skills/search/`, {
-    params: { query: { q: query } },
+    params: { query: { q: query, only_own: onlyOwn } },
   });
   if (error || !data) {
     throw new Error(apiErrorMessage(error, "Failed to search skills"));

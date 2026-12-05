@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 // Third Party
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen } from "@testing-library/react";
+import { useUserData } from "aa-geuthur-react";
 import { NuqsTestingAdapter } from "nuqs/adapters/testing";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -11,6 +12,27 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import * as skillsCalls from "@/Api/calls/skills";
 import type { SkillCharacterSchema, SkillSearchResponse } from "@/Api/schema";
 import { SkillSearchPage } from "@/Pages/SkillSearchPage";
+
+vi.mock("aa-geuthur-react", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("aa-geuthur-react")>()),
+  useUserData: vi.fn(),
+}));
+
+const mockUser = (canSeeOthers: boolean) =>
+  vi.mocked(useUserData).mockReturnValue({
+    data: {
+      user: {
+        user_id: 1,
+        character_id: 95000001,
+        character_name: "Viewer",
+        corporation_id: 98000001,
+        corporation_name: "Test Corp",
+        is_admin: canSeeOthers,
+        is_superuser: false,
+        has_corp_access: false,
+      },
+    },
+  } as unknown as ReturnType<typeof useUserData>);
 
 vi.mock("@/Api/calls/skills", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/Api/calls/skills")>();
@@ -60,6 +82,7 @@ describe("SkillSearchPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(skillsCalls.searchSkills).mockResolvedValue(result);
+    mockUser(false);
   });
 
   it("should show a hint and not search before three letters", async () => {
@@ -82,7 +105,8 @@ describe("SkillSearchPage", () => {
 
     // Expected Result
     expect(await screen.findByText("Alice Pilot")).toBeInTheDocument();
-    expect(skillsCalls.searchSkills).toHaveBeenCalledWith("dread");
+    expect(skillsCalls.searchSkills).toHaveBeenCalledWith("dread", true);
+    expect(screen.queryByLabelText("Only my characters")).not.toBeInTheDocument();
     expect(screen.getByText("Amarr Dreadnought (1)")).toBeInTheDocument();
     expect(screen.getByText("Minmatar Dreadnought (1)")).toBeInTheDocument();
     expect(screen.getByText("Bob Pilot")).toBeInTheDocument();
@@ -125,7 +149,7 @@ describe("SkillSearchPage", () => {
     expect(await screen.findByText(/Only the first 2 matching skills are shown/)).toBeInTheDocument();
   });
 
-  it("should say so when no visible character has a matching skill", async () => {
+  it("should say so when no character has a matching skill", async () => {
     // Test Data
     vi.mocked(skillsCalls.searchSkills).mockResolvedValue({ query: "doomsday", truncated: false, skills: [] });
 
@@ -133,6 +157,23 @@ describe("SkillSearchPage", () => {
     renderPage("?q=doomsday");
 
     // Expected Result
-    expect(await screen.findByText(/None of your visible characters/)).toBeInTheDocument();
+    expect(await screen.findByText(/None of your characters has/)).toBeInTheDocument();
+  });
+
+  it("should search only own characters by default and all visible ones after switching", async () => {
+    // Test Data
+    mockUser(true);
+    renderPage("?q=dread");
+    expect(await screen.findByText("Alice Pilot")).toBeInTheDocument();
+    expect(skillsCalls.searchSkills).toHaveBeenLastCalledWith("dread", true);
+    const toggle = screen.getByLabelText("Only my characters");
+    expect(toggle).toBeChecked();
+
+    // Test Action
+    fireEvent.click(toggle);
+
+    // Expected Result
+    await vi.waitFor(() => expect(skillsCalls.searchSkills).toHaveBeenLastCalledWith("dread", false));
+    expect(screen.getByLabelText("Only my characters")).not.toBeChecked();
   });
 });

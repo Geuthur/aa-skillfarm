@@ -19,12 +19,12 @@ export function useDebouncedValue<T>(value: T, delay = 300): T {
   return debounced;
 }
 
-/** Searches the skills of the visible characters, from the minimum length on. */
-export function useSkillSearch(query: string) {
+/** Searches the skills of the own or of all visible characters, from the minimum length on. */
+export function useSkillSearch(query: string, onlyOwn = true) {
   const text = query.trim();
   return useQuery({
-    queryKey: skillsQueryKeys.search(text),
-    queryFn: () => searchSkills(text),
+    queryKey: skillsQueryKeys.search(text, onlyOwn),
+    queryFn: () => searchSkills(text, onlyOwn),
     enabled: text.length >= SKILL_SEARCH_MIN_LENGTH,
     placeholderData: keepPreviousData,
   });

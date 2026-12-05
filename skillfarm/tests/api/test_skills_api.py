@@ -96,7 +96,7 @@ class TestSkillSearchApi(AuthTestCase):
         self.client.force_login(admin_user)
 
         # Test Action
-        response = self.client.get(self.url, {"q": "dread"})
+        response = self.client.get(self.url, {"q": "dread", "only_own": False})
 
         # Expected Result
         self.assertEqual(response.status_code, HTTPStatus.OK)
@@ -113,7 +113,7 @@ class TestSkillSearchApi(AuthTestCase):
         self.client.force_login(admin_user)
 
         # Test Action
-        response = self.client.get(self.url, {"q": "Cybernetics"})
+        response = self.client.get(self.url, {"q": "Cybernetics", "only_own": False})
 
         # Expected Result
         self.assertEqual(response.status_code, HTTPStatus.OK)
@@ -139,7 +139,7 @@ class TestSkillSearchApi(AuthTestCase):
         self.client.force_login(corp_user)
 
         # Test Action
-        response = self.client.get(self.url, {"q": "dread"})
+        response = self.client.get(self.url, {"q": "dread", "only_own": False})
 
         # Expected Result
         self.assertEqual(response.status_code, HTTPStatus.OK)
@@ -150,6 +150,31 @@ class TestSkillSearchApi(AuthTestCase):
         self.assertEqual(
             [char["character_id"] for char in groups[0]["characters"]],
             [colleague_audit.character.character_id],
+        )
+
+    def test_search_as_admin_should_only_return_own_characters_by_default(self):
+        # Test Data
+        admin_user = UserMainFactory(
+            permissions__=["skillfarm.basic_access", "skillfarm.admin_access"]
+        )
+        admin_audit = SkillFarmAuditFactory(user=admin_user)
+        CharacterSkillFactory(
+            character=admin_audit,
+            eve_type=self.cybernetics,
+            trained_skill_level=1,
+            active_skill_level=1,
+        )
+        self.client.force_login(admin_user)
+
+        # Test Action
+        response = self.client.get(self.url, {"q": "cyber"})
+
+        # Expected Result
+        self.assertEqual(response.status_code, HTTPStatus.OK)
+        characters = response.json()["skills"][0]["characters"]
+        self.assertEqual(
+            [char["character_id"] for char in characters],
+            [admin_audit.character.character_id],
         )
 
     def test_search_should_skip_inactive_characters(self):
@@ -186,7 +211,7 @@ class TestSkillSearchApi(AuthTestCase):
         self.client.force_login(admin_user)
 
         # Test Action
-        response = self.client.get(self.url, {"q": "dread"})
+        response = self.client.get(self.url, {"q": "dread", "only_own": False})
 
         # Expected Result
         self.assertEqual(response.status_code, HTTPStatus.OK)

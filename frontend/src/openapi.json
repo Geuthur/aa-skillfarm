@@ -1540,6 +1540,16 @@
               "type": "string"
             },
             "required": true
+          },
+          {
+            "in": "query",
+            "name": "only_own",
+            "schema": {
+              "default": true,
+              "title": "Only Own",
+              "type": "boolean"
+            },
+            "required": false
           }
         ],
         "responses": {

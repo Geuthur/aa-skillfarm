@@ -7,7 +7,7 @@ import { searchSkills, skillsQueryKeys } from "@/Api/calls/skills";
 
 describe("skillsQueryKeys", () => {
   it("should provide the skill search key", () => {
-    expect(skillsQueryKeys.search("dread")).toEqual(["skillSearch", "dread"]);
+    expect(skillsQueryKeys.search("dread", true)).toEqual(["skillSearch", "dread", true]);
   });
 });
 
@@ -31,7 +31,7 @@ describe("Skills API calls", () => {
     // Expected Result
     expect(result).toEqual(response);
     expect(apiClient.GET).toHaveBeenCalledWith("/skillfarm/api/skills/search/", {
-      params: { query: { q: "dread" } },
+      params: { query: { q: "dread", only_own: true } },
     });
   });
 

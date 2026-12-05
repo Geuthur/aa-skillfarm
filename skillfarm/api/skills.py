@@ -42,15 +42,24 @@ def _serialize_character(skill: CharacterSkill) -> schema.SkillCharacterSchema:
     )
 
 
-def search_skills(user, query: str) -> schema.SkillSearchResponse:
-    """Skills of the visible active characters whose name contains `query`.
+def search_skills(
+    user, query: str, only_own: bool = True
+) -> schema.SkillSearchResponse:
+    """Skills of the active characters whose name contains `query`.
+
+    `only_own` limits the search to the user's own characters, otherwise it
+    covers every character the user may see.
 
     Two database queries: the matching skill IDs (limited), then their characters.
     """
     if len(query) < SEARCH_MIN_LENGTH:
         return schema.SkillSearchResponse(query=query)
 
-    audits = SkillFarmAudit.objects.visible_to(user).filter(active=True)
+    audits = (
+        SkillFarmAudit.objects.owned_by(user)
+        if only_own
+        else SkillFarmAudit.objects.visible_to(user)
+    ).filter(active=True)
     skills = CharacterSkill.objects.filter(
         character__in=audits, eve_type__name__icontains=query
     )
@@ -99,5 +108,6 @@ class ApiEndpoints:
         def search_skill_characters(
             request: WSGIRequest,
             q: str = Query(..., min_length=SEARCH_MIN_LENGTH, max_length=100),
+            only_own: bool = True,
         ):
-            return search_skills(request.user, q.strip())
+            return search_skills(request.user, q.strip(), only_own=only_own)
