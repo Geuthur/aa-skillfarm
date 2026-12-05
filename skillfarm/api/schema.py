@@ -346,3 +346,31 @@ class AdministrationAuditUpdateRequest(Schema):
     """Request to trigger update for a specific audit."""
 
     force_refresh: bool = False
+
+
+class SkillOptionSchema(Schema):
+    """A skill that at least one visible character has, for the skill search."""
+
+    skill_id: int
+    skill_name: str
+
+
+class SkillCharacterSchema(Schema):
+    """A visible character that has the searched skill, with its level."""
+
+    character_id: int
+    character_name: str
+    corporation_name: str
+    corporation_ticker: str
+    portrait_url: str
+    owner_name: str | None = None
+    active_level: int
+    trained_level: int
+    skillpoints: int
+
+
+class SkillCharactersResponse(Schema):
+    """The searched skill and the visible characters that have it."""
+
+    skill: SkillOptionSchema
+    characters: list[SkillCharacterSchema] = []

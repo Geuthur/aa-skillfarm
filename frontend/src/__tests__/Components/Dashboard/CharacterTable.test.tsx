@@ -184,6 +184,9 @@ describe("CharacterTable", () => {
     expect(screen.queryByRole("button", { name: /^Acknowledge$/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Acknowledge Idle/i })).not.toBeInTheDocument();
     // Only the skill queue button is left in the actions cell
-    expect(screen.getByText("Test Pilot").closest("tr")?.querySelectorAll("button")).toHaveLength(1);
+    const cells = screen.getByText("Test Pilot").closest("tr")?.querySelectorAll("td");
+    expect(cells?.[cells.length - 1].querySelectorAll("button")).toHaveLength(1);
+    // The pilot name keeps its copy button for the in-game search
+    expect(screen.getByRole("button", { name: "Copy name" })).toBeInTheDocument();
   });
 });
