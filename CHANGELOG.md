@@ -35,6 +35,7 @@ Section Order:
 
 ### Fixed
 
+- Security (dev only): `i18next-scanner` uses the app's i18next through `overrides` instead of its bundled i18next 23 (GHSA-6jcc-5g8w-32mx); new plural keys get `_one`/`_other` instead of `_plural`; minimatch 11.0.10 (GHSA-3924-r96c-gp9w)
 - [FIX] Migrations depend on `eveonline.0019_v5squash` instead of older migrations that Alliance Auth 6 no longer ships
 
 ### Changed
