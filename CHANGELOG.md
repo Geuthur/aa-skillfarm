@@ -45,6 +45,7 @@ Section Order:
 - Requires Python 3.12 or newer
 - pre-commit targets Python 3.12 (pyupgrade, black, blacken-docs, pylint), `tox.ini` no longer lists Python 3.11
 - Tests: new tox environment `allianceauth-development` (`make tox-tests-development`) and non-blocking CI job "AA Development" test against Alliance Auth 6 / Django 6
+- CI: non-blocking job "AA Migration" upgrades a MariaDB database from the last release on Alliance Auth 5 to the current code on Alliance Auth 6 and checks that the data is kept
 
 ## [5.0.0] - 2026-11-24
 
