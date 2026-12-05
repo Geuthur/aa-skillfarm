@@ -30,7 +30,7 @@ Section Order:
 
 ### Added
 
-- [ADD] Skill Search page (`/skills/`): pick a skill and see every visible character that has it, with trained level and SP
+- [ADD] Skill Search page (`/skills/`): type at least three letters and see every visible character with a matching skill, grouped by skill, with trained level and SP
 - [ADD] Copy button next to the character name in the character table, the skill queue and the skill search, to search the pilot in game
 
 ### Fixed

@@ -4,22 +4,18 @@
 from http import HTTPStatus
 
 # Third Party
-from ninja import NinjaAPI
+from ninja import NinjaAPI, Query
 
 # Django
 from django.core.handlers.wsgi import WSGIRequest
-from django.utils.translation import gettext as _
 
 # AA Skillfarm
 from skillfarm.api import schema
 from skillfarm.helpers.eveonline import get_character_portrait_url
 from skillfarm.models.skillfarmaudit import CharacterSkill, SkillFarmAudit
 
-
-def _visible_skills(request: WSGIRequest):
-    """Skills of the active characters the user may see."""
-    audits = SkillFarmAudit.objects.visible_to(request.user).filter(active=True)
-    return CharacterSkill.objects.filter(character__in=audits)
+SEARCH_MIN_LENGTH = 3
+SEARCH_MAX_SKILLS = 15
 
 
 def _owner_name(character) -> str | None:
@@ -31,81 +27,77 @@ def _owner_name(character) -> str | None:
     return main.character_name if main else None
 
 
+def _serialize_character(skill: CharacterSkill) -> schema.SkillCharacterSchema:
+    char = skill.character.character
+    return schema.SkillCharacterSchema(
+        character_id=char.character_id,
+        character_name=char.character_name,
+        corporation_name=char.corporation_name or "",
+        corporation_ticker=char.corporation_ticker or "",
+        portrait_url=get_character_portrait_url(char.character_id, size=64),
+        owner_name=_owner_name(char),
+        active_level=skill.active_skill_level,
+        trained_level=skill.trained_skill_level,
+        skillpoints=skill.skillpoints_in_skill,
+    )
+
+
+def search_skills(user, query: str) -> schema.SkillSearchResponse:
+    """Skills of the visible active characters whose name contains `query`.
+
+    Two database queries: the matching skill IDs (limited), then their characters.
+    """
+    if len(query) < SEARCH_MIN_LENGTH:
+        return schema.SkillSearchResponse(query=query)
+
+    audits = SkillFarmAudit.objects.visible_to(user).filter(active=True)
+    skills = CharacterSkill.objects.filter(
+        character__in=audits, eve_type__name__icontains=query
+    )
+
+    skill_ids = list(
+        skills.values_list("eve_type_id", "eve_type__name")
+        .distinct()
+        .order_by("eve_type__name")[: SEARCH_MAX_SKILLS + 1]
+    )
+    truncated = len(skill_ids) > SEARCH_MAX_SKILLS
+    skill_ids = skill_ids[:SEARCH_MAX_SKILLS]
+
+    groups = {
+        skill_id: schema.SkillSearchGroupSchema(skill_id=skill_id, skill_name=name)
+        for skill_id, name in skill_ids
+    }
+    rows = (
+        skills.filter(eve_type_id__in=groups.keys())
+        .select_related(
+            "character__character",
+            "character__character__character_ownership__user__profile__main_character",
+        )
+        .order_by("-trained_skill_level", "character__character__character_name")
+    )
+    for row in rows:
+        groups[row.eve_type_id].characters.append(_serialize_character(row))
+
+    return schema.SkillSearchResponse(
+        query=query, skills=list(groups.values()), truncated=truncated
+    )
+
+
 class ApiEndpoints:
     tags = ["Skills"]
 
     def __init__(self, api: NinjaAPI):
         @api.get(
-            "skills/",
+            "skills/search/",
             response={
-                HTTPStatus.OK: list[schema.SkillOptionSchema],
+                HTTPStatus.OK: schema.SkillSearchResponse,
                 HTTPStatus.FORBIDDEN: schema.ErrorSchema,
             },
             tags=self.tags,
-            summary="List the skills of the characters the user may see",
+            summary="Search skills by name and list the visible characters that have them",
         )
-        def list_skills(request: WSGIRequest):
-            rows = (
-                _visible_skills(request)
-                .values_list("eve_type_id", "eve_type__name")
-                .distinct()
-                .order_by("eve_type__name")
-            )
-            return [
-                schema.SkillOptionSchema(skill_id=skill_id, skill_name=name)
-                for skill_id, name in rows
-            ]
-
-        @api.get(
-            "skills/{int:skill_id}/characters/",
-            response={
-                HTTPStatus.OK: schema.SkillCharactersResponse,
-                HTTPStatus.FORBIDDEN: schema.ErrorSchema,
-                HTTPStatus.NOT_FOUND: schema.ErrorSchema,
-            },
-            tags=self.tags,
-            summary="List the visible characters that have a skill, with level",
-        )
-        def list_skill_characters(request: WSGIRequest, skill_id: int):
-            skills = list(
-                _visible_skills(request)
-                .filter(eve_type_id=skill_id)
-                .select_related(
-                    "eve_type",
-                    "character__character",
-                    "character__character__character_ownership__user__profile__main_character",
-                )
-                .order_by(
-                    "-trained_skill_level", "character__character__character_name"
-                )
-            )
-            if not skills:
-                return HTTPStatus.NOT_FOUND, {
-                    "error": _("No visible character has this skill")
-                }
-
-            characters = []
-            for skill in skills:
-                char = skill.character.character
-                characters.append(
-                    schema.SkillCharacterSchema(
-                        character_id=char.character_id,
-                        character_name=char.character_name,
-                        corporation_name=char.corporation_name or "",
-                        corporation_ticker=char.corporation_ticker or "",
-                        portrait_url=get_character_portrait_url(
-                            char.character_id, size=64
-                        ),
-                        owner_name=_owner_name(char),
-                        active_level=skill.active_skill_level,
-                        trained_level=skill.trained_skill_level,
-                        skillpoints=skill.skillpoints_in_skill,
-                    )
-                )
-
-            return schema.SkillCharactersResponse(
-                skill=schema.SkillOptionSchema(
-                    skill_id=skills[0].eve_type.id, skill_name=skills[0].eve_type.name
-                ),
-                characters=characters,
-            )
+        def search_skill_characters(
+            request: WSGIRequest,
+            q: str = Query(..., min_length=SEARCH_MIN_LENGTH, max_length=100),
+        ):
+            return search_skills(request.user, q.strip())

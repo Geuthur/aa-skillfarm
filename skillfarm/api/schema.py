@@ -348,13 +348,6 @@ class AdministrationAuditUpdateRequest(Schema):
     force_refresh: bool = False
 
 
-class SkillOptionSchema(Schema):
-    """A skill that at least one visible character has, for the skill search."""
-
-    skill_id: int
-    skill_name: str
-
-
 class SkillCharacterSchema(Schema):
     """A visible character that has the searched skill, with its level."""
 
@@ -369,8 +362,17 @@ class SkillCharacterSchema(Schema):
     skillpoints: int
 
 
-class SkillCharactersResponse(Schema):
-    """The searched skill and the visible characters that have it."""
+class SkillSearchGroupSchema(Schema):
+    """A skill that matches the search, with the visible characters that have it."""
 
-    skill: SkillOptionSchema
+    skill_id: int
+    skill_name: str
     characters: list[SkillCharacterSchema] = []
+
+
+class SkillSearchResponse(Schema):
+    """Skills whose name contains the search text, grouped with their characters."""
+
+    query: str
+    skills: list[SkillSearchGroupSchema] = []
+    truncated: bool = False

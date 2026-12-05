@@ -415,32 +415,15 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/skillfarm/api/skills/": {
+    "/skillfarm/api/skills/search/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** List the skills of the characters the user may see */
-        get: operations["skillfarm_api_skills_list_skills"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/skillfarm/api/skills/{skill_id}/characters/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List the visible characters that have a skill, with level */
-        get: operations["skillfarm_api_skills_list_skill_characters"];
+        /** Search skills by name and list the visible characters that have them */
+        get: operations["skillfarm_api_skills_search_skill_characters"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1189,16 +1172,6 @@ export interface components {
             subtitle?: string | null;
         };
         /**
-         * SkillOptionSchema
-         * @description A skill that at least one visible character has, for the skill search.
-         */
-        SkillOptionSchema: {
-            /** Skill Id */
-            skill_id: number;
-            /** Skill Name */
-            skill_name: string;
-        };
-        /**
          * SkillCharacterSchema
          * @description A visible character that has the searched skill, with its level.
          */
@@ -1223,16 +1196,37 @@ export interface components {
             skillpoints: number;
         };
         /**
-         * SkillCharactersResponse
-         * @description The searched skill and the visible characters that have it.
+         * SkillSearchGroupSchema
+         * @description A skill that matches the search, with the visible characters that have it.
          */
-        SkillCharactersResponse: {
-            skill: components["schemas"]["SkillOptionSchema"];
+        SkillSearchGroupSchema: {
+            /** Skill Id */
+            skill_id: number;
+            /** Skill Name */
+            skill_name: string;
             /**
              * Characters
              * @default []
              */
             characters: components["schemas"]["SkillCharacterSchema"][];
+        };
+        /**
+         * SkillSearchResponse
+         * @description Skills whose name contains the search text, grouped with their characters.
+         */
+        SkillSearchResponse: {
+            /** Query */
+            query: string;
+            /**
+             * Skills
+             * @default []
+             */
+            skills: components["schemas"]["SkillSearchGroupSchema"][];
+            /**
+             * Truncated
+             * @default false
+             */
+            truncated: boolean;
         };
     };
     responses: never;
@@ -2220,9 +2214,11 @@ export interface operations {
             };
         };
     };
-    skillfarm_api_skills_list_skills: {
+    skillfarm_api_skills_search_skill_characters: {
         parameters: {
-            query?: never;
+            query: {
+                q: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -2235,51 +2231,11 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SkillOptionSchema"][];
+                    "application/json": components["schemas"]["SkillSearchResponse"];
                 };
             };
             /** @description Forbidden */
             403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorSchema"];
-                };
-            };
-        };
-    };
-    skillfarm_api_skills_list_skill_characters: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                skill_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SkillCharactersResponse"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorSchema"];
-                };
-            };
-            /** @description Not Found */
-            404: {
                 headers: {
                     [name: string]: unknown;
                 };

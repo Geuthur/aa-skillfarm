@@ -3,30 +3,24 @@ import { apiErrorMessage } from "aa-geuthur-react";
 
 // AA Skillfarm
 import { apiClient } from "@/Api/Api";
-import type { SkillCharactersResponse, SkillOptionSchema } from "@/Api/schema";
+import type { SkillSearchResponse } from "@/Api/schema";
 
 const API_BASE = "/skillfarm/api";
 
-/** Query keys of the skill search: the skill list and the characters of one skill. */
+/** Minimum length of the search text; the API rejects shorter texts. */
+export const SKILL_SEARCH_MIN_LENGTH = 3;
+
+/** Query keys of the skill search. */
 export const skillsQueryKeys = {
-  list: ["skills"] as const,
-  characters: (skillId: number | null) => ["skillCharacters", skillId] as const,
+  search: (query: string) => ["skillSearch", query] as const,
 };
 
-export async function fetchSkills(): Promise<SkillOptionSchema[]> {
-  const { data, error } = await apiClient.GET(`${API_BASE}/skills/`, {});
-  if (error || !data) {
-    throw new Error(apiErrorMessage(error, "Failed to load skills"));
-  }
-  return data as SkillOptionSchema[];
-}
-
-export async function fetchSkillCharacters(skillId: number): Promise<SkillCharactersResponse> {
-  const { data, error } = await apiClient.GET(`${API_BASE}/skills/{skill_id}/characters/`, {
-    params: { path: { skill_id: skillId } },
+export async function searchSkills(query: string): Promise<SkillSearchResponse> {
+  const { data, error } = await apiClient.GET(`${API_BASE}/skills/search/`, {
+    params: { query: { q: query } },
   });
   if (error || !data) {
-    throw new Error(apiErrorMessage(error, "Failed to load characters with this skill"));
+    throw new Error(apiErrorMessage(error, "Failed to search skills"));
   }
-  return data as SkillCharactersResponse;
+  return data as SkillSearchResponse;
 }

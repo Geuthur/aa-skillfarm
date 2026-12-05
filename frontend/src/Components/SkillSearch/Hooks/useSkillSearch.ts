@@ -1,22 +1,31 @@
+// React
+import { useEffect, useState } from "react";
+
 // Third Party
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 // AA Skillfarm
-import { fetchSkillCharacters, fetchSkills, skillsQueryKeys } from "@/Api/calls/skills";
+import { searchSkills, SKILL_SEARCH_MIN_LENGTH, skillsQueryKeys } from "@/Api/calls/skills";
 
-/** Loads the skills of all characters the user may see. */
-export function useSkills() {
-  return useQuery({
-    queryKey: skillsQueryKeys.list,
-    queryFn: fetchSkills,
-  });
+/** Returns `value` once it has not changed for `delay` milliseconds. */
+export function useDebouncedValue<T>(value: T, delay = 300): T {
+  const [debounced, setDebounced] = useState(value);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebounced(value), delay);
+    return () => clearTimeout(timer);
+  }, [value, delay]);
+
+  return debounced;
 }
 
-/** Loads the visible characters that have the given skill. */
-export function useSkillCharacters(skillId: number | null) {
+/** Searches the skills of the visible characters, from the minimum length on. */
+export function useSkillSearch(query: string) {
+  const text = query.trim();
   return useQuery({
-    queryKey: skillsQueryKeys.characters(skillId),
-    queryFn: () => fetchSkillCharacters(skillId as number),
-    enabled: skillId !== null,
+    queryKey: skillsQueryKeys.search(text),
+    queryFn: () => searchSkills(text),
+    enabled: text.length >= SKILL_SEARCH_MIN_LENGTH,
+    placeholderData: keepPreviousData,
   });
 }

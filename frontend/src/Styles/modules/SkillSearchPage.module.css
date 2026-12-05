@@ -2,12 +2,6 @@
     max-width: 480px;
 }
 
-.suggestions {
-    z-index: 10;
-    max-height: 320px;
-    overflow-y: auto;
-}
-
 .pilot-corp {
     font-size: var(--aa-font-size-xs);
     color: var(--aa-text-secondary);
