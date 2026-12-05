@@ -48,6 +48,10 @@ class ApiEndpoints:
                     link="/characters/",
                 ),
                 schema.MenuLink(
+                    name=_("Skill Search"),
+                    link="/skills/",
+                ),
+                schema.MenuLink(
                     name=_("Calculator"),
                     link="/calculator/",
                 ),

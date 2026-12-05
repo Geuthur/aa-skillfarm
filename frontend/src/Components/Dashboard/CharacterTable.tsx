@@ -13,6 +13,7 @@ import type { CharacterSummarySchema } from "@/Api/schema";
 import { ExtractionBadge } from "@/Components/Dashboard/ExtractionBadge";
 import { SyncStatusBadge } from "@/Components/Dashboard/SyncStatusBadge";
 import { TrainingProgressBar } from "@/Components/Dashboard/TrainingProgressBar";
+import { CopyButton } from "@/Components/General";
 
 // Styles
 import styles from "@/Styles/modules/CharacterTable.module.css";
@@ -49,11 +50,14 @@ export const CharacterTable: React.FC<CharacterTableProps> = ({
             <div className="d-flex align-items-center gap-2">
               <OwnerPortrait src={char.portrait_url} alt={char.character_name} />
               <div>
-                <div
-                  className={`${styles["pilot-name"]} fw-bold`}
-                  onClick={() => onViewQueue(char.character_id)}
-                >
-                  {char.character_name}
+                <div className="d-flex align-items-center gap-2">
+                  <span
+                    className={`${styles["pilot-name"]} fw-bold`}
+                    onClick={() => onViewQueue(char.character_id)}
+                  >
+                    {char.character_name}
+                  </span>
+                  <CopyButton text={char.character_name} />
                 </div>
                 <div className={styles["pilot-corp"]}>
                   {char.corporation_name} [{char.corporation_ticker}]

@@ -15,6 +15,7 @@ import { DashboardPage } from "@/Pages/Dashboard";
 import { OverviewPage } from "@/Pages/OverviewPage";
 import { OverviewUserPage } from "@/Pages/OverviewUserPage";
 import { SettingsPage } from "@/Pages/SettingsPage";
+import { SkillSearchPage } from "@/Pages/SkillSearchPage";
 
 const queryClient = createQueryClient({
   defaultOptions: {
@@ -36,6 +37,7 @@ function Routing() {
                 <Route path={`/${ProjectName}/`} element={<AuthBase className="d-flex flex-column gap-4" fluidOnSmallScreens />}>
                   <Route index element={<OverviewPage />} />
                   <Route path="characters/" element={<DashboardPage />} />
+                  <Route path="skills/" element={<SkillSearchPage />} />
                   <Route path="calculator/" element={<CalculatorPage />} />
                   <Route path="administration/" element={<AdministrationPage />} />
                   <Route path="overview/" element={<OverviewPage />} />

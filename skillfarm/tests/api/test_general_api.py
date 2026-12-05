@@ -39,6 +39,7 @@ class TestGeneralApiEndpoints(AuthTestCase):
         left_names = [link["name"] for link in data["left_links"]]
         right_names = [link["name"] for link in data["right_links"]]
         self.assertIn("My Characters", left_names)
+        self.assertIn("Skill Search", left_names)
         self.assertIn("Overview", left_names)
         self.assertIn("Calculator", left_names)
         self.assertIn("Settings", left_names)

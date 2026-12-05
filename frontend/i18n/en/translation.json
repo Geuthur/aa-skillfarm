@@ -350,5 +350,14 @@
   "Reviewed ({{total}})": "Reviewed ({{total}})",
   "Acknowledge All ({{total}})": "Acknowledge All ({{total}})",
   "Active Training Queue ({{total}})": "Active Training Queue ({{total}})",
-  "Configured Farm Skills ({{total}})": "Configured Farm Skills ({{total}})"
+  "Configured Farm Skills ({{total}})": "Configured Farm Skills ({{total}})",
+  "Copied": "Copied",
+  "Copy name": "Copy name",
+  "Main Character": "Main Character",
+  "Active level {{level}}": "Active level {{level}}",
+  "Skill Search": "Skill Search",
+  "Search a skill, e.g. Cybernetics…": "Search a skill, e.g. Cybernetics…",
+  "Skill name": "Skill name",
+  "None of your visible characters has a skill with this name.": "None of your visible characters has a skill with this name.",
+  "Enter a skill to see which of your visible characters have it and at which level.": "Enter a skill to see which of your visible characters have it and at which level."
 }

@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 // AA Skillfarm
 import type { SkillQueueEntrySchema } from "@/Api/schema";
 import { QueueEntryProgress, TrainingProgressBar } from "@/Components/Dashboard";
+import { CopyButton } from "@/Components/General";
 import { useCharacterDetail } from "@/Components/Modals/Hooks";
 
 // Styles
@@ -134,7 +135,10 @@ export const SkillQueueModal: React.FC<SkillQueueModalProps> = ({ characterId, o
                   <OwnerPortrait src={data.character.portrait_url} alt={data.character.character_name} />
                 )}
                 <div>
-                  <h5 className="mb-0 text-white">{data.character.character_name}</h5>
+                  <div className="d-flex align-items-center gap-2">
+                    <h5 className="mb-0 text-white">{data.character.character_name}</h5>
+                    <CopyButton text={data.character.character_name} />
+                  </div>
                   <small className="text-secondary">
                     {data.character.corporation_name} [{data.character.corporation_ticker}]
                   </small>

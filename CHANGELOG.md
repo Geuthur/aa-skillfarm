@@ -28,6 +28,11 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Added
+
+- [ADD] Skill Search page (`/skills/`): pick a skill and see every visible character that has it, with trained level and SP
+- [ADD] Copy button next to the character name in the character table, the skill queue and the skill search, to search the pilot in game
+
 ### Fixed
 
 - [FIX] Migrations depend on `eveonline.0019_v5squash` instead of older migrations that Alliance Auth 6 no longer ships
