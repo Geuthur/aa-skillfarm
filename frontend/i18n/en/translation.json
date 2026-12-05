@@ -356,8 +356,11 @@
   "Main Character": "Main Character",
   "Active level {{level}}": "Active level {{level}}",
   "Skill Search": "Skill Search",
-  "Search a skill, e.g. Cybernetics…": "Search a skill, e.g. Cybernetics…",
   "Skill name": "Skill name",
-  "None of your visible characters has a skill with this name.": "None of your visible characters has a skill with this name.",
-  "Enter a skill to see which of your visible characters have it and at which level.": "Enter a skill to see which of your visible characters have it and at which level."
+  "Skills": "Skills",
+  "Search a skill, e.g. Dreadnought…": "Search a skill, e.g. Dreadnought…",
+  "Only the first {{shown}} matching skills are shown. Refine the search to see others.": "Only the first {{shown}} matching skills are shown. Refine the search to see others.",
+  "Only my characters": "Only my characters",
+  "Enter at least {{min}} letters of a skill to see which of your characters have it and at which level.": "Enter at least {{min}} letters of a skill to see which of your characters have it and at which level.",
+  "None of your characters has a skill with this name.": "None of your characters has a skill with this name."
 }

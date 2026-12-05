@@ -1525,60 +1525,31 @@
         ]
       }
     },
-    "/skillfarm/api/skills/": {
+    "/skillfarm/api/skills/search/": {
       "get": {
-        "operationId": "skillfarm_api_skills_list_skills",
-        "summary": "List the skills of the characters the user may see",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/SkillOptionSchema"
-                  },
-                  "title": "Response",
-                  "type": "array"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorSchema"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Skills"
-        ],
-        "security": [
-          {
-            "SessionAuth": []
-          }
-        ]
-      }
-    },
-    "/skillfarm/api/skills/{skill_id}/characters/": {
-      "get": {
-        "operationId": "skillfarm_api_skills_list_skill_characters",
-        "summary": "List the visible characters that have a skill, with level",
+        "operationId": "skillfarm_api_skills_search_skill_characters",
+        "summary": "Search skills by name and list the visible characters that have them",
         "parameters": [
           {
-            "in": "path",
-            "name": "skill_id",
+            "in": "query",
+            "name": "q",
             "schema": {
-              "title": "Skill Id",
-              "type": "integer"
+              "maxLength": 100,
+              "minLength": 3,
+              "title": "Q",
+              "type": "string"
             },
             "required": true
+          },
+          {
+            "in": "query",
+            "name": "only_own",
+            "schema": {
+              "default": true,
+              "title": "Only Own",
+              "type": "boolean"
+            },
+            "required": false
           }
         ],
         "responses": {
@@ -1587,23 +1558,13 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SkillCharactersResponse"
+                  "$ref": "#/components/schemas/SkillSearchResponse"
                 }
               }
             }
           },
           "403": {
             "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorSchema"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
             "content": {
               "application/json": {
                 "schema": {
@@ -3124,25 +3085,6 @@
         "title": "UnregisteredCharacterSchema",
         "type": "object"
       },
-      "SkillOptionSchema": {
-        "description": "A skill that at least one visible character has, for the skill search.",
-        "properties": {
-          "skill_id": {
-            "title": "Skill Id",
-            "type": "integer"
-          },
-          "skill_name": {
-            "title": "Skill Name",
-            "type": "string"
-          }
-        },
-        "required": [
-          "skill_id",
-          "skill_name"
-        ],
-        "title": "SkillOptionSchema",
-        "type": "object"
-      },
       "SkillCharacterSchema": {
         "description": "A visible character that has the searched skill, with its level.",
         "properties": {
@@ -3203,11 +3145,16 @@
         "title": "SkillCharacterSchema",
         "type": "object"
       },
-      "SkillCharactersResponse": {
-        "description": "The searched skill and the visible characters that have it.",
+      "SkillSearchGroupSchema": {
+        "description": "A skill that matches the search, with the visible characters that have it.",
         "properties": {
-          "skill": {
-            "$ref": "#/components/schemas/SkillOptionSchema"
+          "skill_id": {
+            "title": "Skill Id",
+            "type": "integer"
+          },
+          "skill_name": {
+            "title": "Skill Name",
+            "type": "string"
           },
           "characters": {
             "default": [],
@@ -3219,9 +3166,37 @@
           }
         },
         "required": [
-          "skill"
+          "skill_id",
+          "skill_name"
         ],
-        "title": "SkillCharactersResponse",
+        "title": "SkillSearchGroupSchema",
+        "type": "object"
+      },
+      "SkillSearchResponse": {
+        "description": "Skills whose name contains the search text, grouped with their characters.",
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "skills": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SkillSearchGroupSchema"
+            },
+            "title": "Skills",
+            "type": "array"
+          },
+          "truncated": {
+            "default": false,
+            "title": "Truncated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "SkillSearchResponse",
         "type": "object"
       }
     },

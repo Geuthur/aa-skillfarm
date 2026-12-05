@@ -1,11 +1,6 @@
 .search-box {
+    flex: 1 1 280px;
     max-width: 480px;
-}
-
-.suggestions {
-    z-index: 10;
-    max-height: 320px;
-    overflow-y: auto;
 }
 
 .pilot-corp {

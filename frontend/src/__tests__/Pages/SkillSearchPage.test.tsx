@@ -4,37 +4,63 @@ import { MemoryRouter } from "react-router-dom";
 // Third Party
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen } from "@testing-library/react";
+import { useUserData } from "aa-geuthur-react";
 import { NuqsTestingAdapter } from "nuqs/adapters/testing";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // AA Skillfarm
 import * as skillsCalls from "@/Api/calls/skills";
-import type { SkillCharactersResponse } from "@/Api/schema";
+import type { SkillCharacterSchema, SkillSearchResponse } from "@/Api/schema";
 import { SkillSearchPage } from "@/Pages/SkillSearchPage";
+
+vi.mock("aa-geuthur-react", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("aa-geuthur-react")>()),
+  useUserData: vi.fn(),
+}));
+
+const mockUser = (canSeeOthers: boolean) =>
+  vi.mocked(useUserData).mockReturnValue({
+    data: {
+      user: {
+        user_id: 1,
+        character_id: 95000001,
+        character_name: "Viewer",
+        corporation_id: 98000001,
+        corporation_name: "Test Corp",
+        is_admin: canSeeOthers,
+        is_superuser: false,
+        has_corp_access: false,
+      },
+    },
+  } as unknown as ReturnType<typeof useUserData>);
 
 vi.mock("@/Api/calls/skills", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/Api/calls/skills")>();
-  return { ...actual, fetchSkills: vi.fn(), fetchSkillCharacters: vi.fn() };
+  return { ...actual, searchSkills: vi.fn() };
 });
 
-const skills = [
-  { skill_id: 3411, skill_name: "Cybernetics" },
-  { skill_id: 3300, skill_name: "Gunnery" },
-];
+const buildCharacter = (overrides: Partial<SkillCharacterSchema> = {}): SkillCharacterSchema => ({
+  character_id: 90000001,
+  character_name: "Alice Pilot",
+  corporation_name: "Test Corp",
+  corporation_ticker: "TEST",
+  portrait_url: "https://images.evetech.net/characters/90000001/portrait",
+  owner_name: "Alice Main",
+  active_level: 4,
+  trained_level: 5,
+  skillpoints: 256000,
+  ...overrides,
+});
 
-const result: SkillCharactersResponse = {
-  skill: skills[0],
-  characters: [
+const result: SkillSearchResponse = {
+  query: "dread",
+  truncated: false,
+  skills: [
+    { skill_id: 1, skill_name: "Amarr Dreadnought", characters: [buildCharacter()] },
     {
-      character_id: 90000001,
-      character_name: "Alice Pilot",
-      corporation_name: "Test Corp",
-      corporation_ticker: "TEST",
-      portrait_url: "https://images.evetech.net/characters/90000001/portrait",
-      owner_name: "Alice Main",
-      active_level: 4,
-      trained_level: 5,
-      skillpoints: 256000,
+      skill_id: 2,
+      skill_name: "Minmatar Dreadnought",
+      characters: [buildCharacter({ character_id: 90000002, character_name: "Bob Pilot", active_level: 3, trained_level: 3 })],
     },
   ],
 };
@@ -55,55 +81,99 @@ const renderPage = (searchParams = "") => {
 describe("SkillSearchPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    vi.mocked(skillsCalls.fetchSkills).mockResolvedValue(skills);
-    vi.mocked(skillsCalls.fetchSkillCharacters).mockResolvedValue(result);
+    vi.mocked(skillsCalls.searchSkills).mockResolvedValue(result);
+    mockUser(false);
   });
 
-  it("should show a hint before a skill is chosen", async () => {
+  it("should show a hint and not search before three letters", async () => {
     // Test Action
     renderPage();
+    fireEvent.change(screen.getByLabelText("Skill name"), { target: { value: "dr" } });
 
     // Expected Result
-    expect(await screen.findByText(/Enter a skill/)).toBeInTheDocument();
-    expect(skillsCalls.fetchSkillCharacters).not.toHaveBeenCalled();
+    expect(await screen.findByText(/Enter at least 3 letters/)).toBeInTheDocument();
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    expect(skillsCalls.searchSkills).not.toHaveBeenCalled();
   });
 
-  it("should suggest matching skills and load the characters of the chosen one", async () => {
+  it("should show the characters of all matching skills grouped by skill", async () => {
     // Test Data
     renderPage();
-    await vi.waitFor(() => expect(skillsCalls.fetchSkills).toHaveBeenCalled());
 
     // Test Action
-    fireEvent.change(screen.getByLabelText("Skill name"), { target: { value: "cyber" } });
-    fireEvent.click(await screen.findByText("Cybernetics"));
+    fireEvent.change(screen.getByLabelText("Skill name"), { target: { value: "dread" } });
 
     // Expected Result
     expect(await screen.findByText("Alice Pilot")).toBeInTheDocument();
-    expect(skillsCalls.fetchSkillCharacters).toHaveBeenCalledWith(3411);
-    expect(screen.getByText("Alice Main")).toBeInTheDocument();
-    expect(screen.getByText("Level 5")).toBeInTheDocument();
+    expect(skillsCalls.searchSkills).toHaveBeenCalledWith("dread", true);
+    expect(screen.queryByLabelText("Only my characters")).not.toBeInTheDocument();
+    expect(screen.getByText("Amarr Dreadnought (1)")).toBeInTheDocument();
+    expect(screen.getByText("Minmatar Dreadnought (1)")).toBeInTheDocument();
+    expect(screen.getByText("Bob Pilot")).toBeInTheDocument();
     expect(screen.getByText("Active level 4")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Copy name" })).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: "Copy name" })).toHaveLength(2);
   });
 
-  it("should load the skill from the URL", async () => {
+  it("should search only once after typing stops", async () => {
+    // Test Data
+    renderPage();
+    const input = screen.getByLabelText("Skill name");
+
     // Test Action
-    renderPage("?skill=3411");
+    fireEvent.change(input, { target: { value: "dre" } });
+    fireEvent.change(input, { target: { value: "drea" } });
+    fireEvent.change(input, { target: { value: "dread" } });
 
     // Expected Result
     expect(await screen.findByText("Alice Pilot")).toBeInTheDocument();
-    expect(skillsCalls.fetchSkillCharacters).toHaveBeenCalledWith(3411);
+    expect(skillsCalls.searchSkills).toHaveBeenCalledTimes(1);
   });
 
-  it("should say so when no visible character has the skill", async () => {
-    // Test Data
-    renderPage();
-    await vi.waitFor(() => expect(skillsCalls.fetchSkills).toHaveBeenCalled());
-
+  it("should load the search text from the URL", async () => {
     // Test Action
-    fireEvent.change(screen.getByLabelText("Skill name"), { target: { value: "Doomsday" } });
+    renderPage("?q=dread");
 
     // Expected Result
-    expect(await screen.findByText(/None of your visible characters/)).toBeInTheDocument();
+    expect(await screen.findByText("Alice Pilot")).toBeInTheDocument();
+    expect(screen.getByLabelText("Skill name")).toHaveValue("dread");
+  });
+
+  it("should say when more skills match than are shown", async () => {
+    // Test Data
+    vi.mocked(skillsCalls.searchSkills).mockResolvedValue({ ...result, truncated: true });
+
+    // Test Action
+    renderPage("?q=dread");
+
+    // Expected Result
+    expect(await screen.findByText(/Only the first 2 matching skills are shown/)).toBeInTheDocument();
+  });
+
+  it("should say so when no character has a matching skill", async () => {
+    // Test Data
+    vi.mocked(skillsCalls.searchSkills).mockResolvedValue({ query: "doomsday", truncated: false, skills: [] });
+
+    // Test Action
+    renderPage("?q=doomsday");
+
+    // Expected Result
+    expect(await screen.findByText(/None of your characters has/)).toBeInTheDocument();
+  });
+
+  it("should search only own characters by default and all visible ones after switching", async () => {
+    // Test Data
+    mockUser(true);
+    renderPage("?q=dread");
+    expect(await screen.findByText("Alice Pilot")).toBeInTheDocument();
+    expect(skillsCalls.searchSkills).toHaveBeenLastCalledWith("dread", true);
+    const toggle = screen.getByLabelText("Only my characters");
+    expect(toggle).toBeChecked();
+
+    // Test Action
+    fireEvent.click(toggle);
+
+    // Expected Result
+    await vi.waitFor(() => expect(skillsCalls.searchSkills).toHaveBeenLastCalledWith("dread", false));
+    expect(screen.getByLabelText("Only my characters")).not.toBeChecked();
   });
 });
