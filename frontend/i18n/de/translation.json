@@ -350,5 +350,17 @@
   "Reviewed ({{total}})": "Überprüft ({{total}})",
   "Acknowledge All ({{total}})": "Alle bestätigen ({{total}})",
   "Active Training Queue ({{total}})": "Aktive Trainingswarteschlange ({{total}})",
-  "Configured Farm Skills ({{total}})": "Konfigurierte Farm-Skills ({{total}})"
+  "Configured Farm Skills ({{total}})": "Konfigurierte Farm-Skills ({{total}})",
+  "Copied": "Kopiert",
+  "Skills": "Skills",
+  "Copy name": "Namen kopieren",
+  "Main Character": "Hauptcharakter",
+  "Active level {{level}}": "Aktive Stufe {{level}}",
+  "Skill Search": "Skill-Suche",
+  "Skill name": "Skillname",
+  "Search a skill, e.g. Dreadnought…": "Skill suchen, z. B. Dreadnought…",
+  "Only the first {{shown}} matching skills are shown. Refine the search to see others.": "Es werden nur die ersten {{shown}} passenden Skills angezeigt. Verfeinern Sie die Suche, um weitere zu sehen.",
+  "Only my characters": "Nur meine Charaktere",
+  "Enter at least {{min}} letters of a skill to see which of your characters have it and at which level.": "Geben Sie mindestens {{min}} Buchstaben eines Skills ein, um zu sehen, welche Ihrer Charaktere ihn auf welcher Stufe haben.",
+  "None of your characters has a skill with this name.": "Keiner Ihrer Charaktere hat einen Skill mit diesem Namen."
 }
