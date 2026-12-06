@@ -5,29 +5,17 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import { afterEach } from "vitest";
 
-import enTranslations from "../i18n/en/translation.json";
-
+// Without resources the keys are returned, with interpolation applied.
 i18n.use(initReactI18next).init({
   lng: "en",
   fallbackLng: "en",
-  ns: ["translation"],
-  defaultNS: "translation",
   keySeparator: false,
   nsSeparator: false,
-  interpolation: {
-    escapeValue: false,
-  },
-  react: {
-    useSuspense: false,
-  },
-  resources: {
-    en: {
-      translation: enTranslations,
-    },
-  },
+  interpolation: { escapeValue: false },
+  react: { useSuspense: false },
+  resources: {},
 });
 
 afterEach(() => {
   cleanup();
 });
-
