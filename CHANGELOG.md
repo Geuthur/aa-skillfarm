@@ -41,6 +41,7 @@ Section Order:
 ### Changed
 
 - Frontend: aa-geuthur-react 2.0.0
+- Frontend tests: `setupTests.ts` and `tsconfig.app.json` match the app template (i18n in tests returns the keys without loading the English file, jest-dom types for Vitest)
 - CI: checks run only on pull requests and pushes to `master`; the separate PyPI build test workflow is removed, `release.yml` builds the package on release
 - CI: Python tests run on 3.12 to 3.14 (3.10 and 3.11 dropped) and also against MySQL 9.7
 - Requires Python 3.12 or newer
