@@ -113,7 +113,8 @@ if "eve_sde" in INSTALLED_APPS:
 ### 4. Migrate, load the SDE and prices, and collect static files
 
 ```shell
-python manage.py migrate
+python manage.py migrate eve_sde   # skip if already migrated
+python manage.py migrate skillfarm
 python manage.py esde_load_sde            # once, skip if already loaded
 python manage.py skillfarm_load_prices    # preloads the prices for the calculator
 python manage.py collectstatic --noinput
@@ -181,7 +182,7 @@ The stale time of the sections (30 minutes for `skills` and `skillqueue`) is fix
 
 ```shell
 pip install -U aa-skillfarm
-python manage.py migrate
+python manage.py migrate skillfarm
 python manage.py collectstatic --noinput
 ```
 
