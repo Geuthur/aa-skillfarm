@@ -8,14 +8,6 @@ from django.conf import settings
 # Set Naming on Auth Hook
 SKILLFARM_APP_NAME = getattr(settings, "SKILLFARM_APP_NAME", "Skillfarm")
 
-# If True you need to set up the Logger
-SKILLFARM_LOGGER_USE = getattr(settings, "SKILLFARM_LOGGER_USE", False)
-
-# Max Time to set Char Inactive
-SKILLFARM_CHAR_MAX_INACTIVE_DAYS = getattr(
-    settings, "SKILLFARM_CHAR_MAX_INACTIVE_DAYS", 3
-)
-
 # Batch Size for Bulk Methods
 SKILLFARM_BULK_METHODS_BATCH_SIZE = getattr(
     settings, "SKILLFARM_BULK_METHODS_BATCH_SIZE", 500

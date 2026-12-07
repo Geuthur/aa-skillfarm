@@ -41,6 +41,7 @@ Section Order:
 ### Changed
 
 - README: new layout with feature table, screenshot grid, step-by-step installation, permission and settings tables with current defaults and an update guide; translation details for developers moved to CONTRIBUTING.md
+- Settings: removed `SKILLFARM_LOGGER_USE` and `SKILLFARM_CHAR_MAX_INACTIVE_DAYS`, the app never read them
 - Frontend: aa-geuthur-react 2.0.0
 - Frontend tests: `setupTests.ts` and `tsconfig.app.json` match the app template (i18n in tests returns the keys without loading the English file, jest-dom types for Vitest)
 - CI: checks run only on pull requests and pushes to `master`; the separate PyPI build test workflow is removed, `release.yml` builds the package on release

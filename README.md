@@ -174,8 +174,6 @@ All settings are optional and go into `local.py`.
 | `SKILLFARM_TASKS_TIME_LIMIT`        | `7200`        | Time in seconds after which a task times out                                                         |
 | `SKILLFARM_BULK_METHODS_BATCH_SIZE` | `500`         | Database rows per batch when saving skills and skill queues. Lower it on `max_allowed_packet` errors |
 | `SKILLFARM_PRICE_SOURCE_ID`         | `60003760`    | Station ID the base prices are fetched for (default: Jita 4-4)                                       |
-| `SKILLFARM_LOGGER_USE`              | `False`       | Defined, but not read by the app yet                                                                 |
-| `SKILLFARM_CHAR_MAX_INACTIVE_DAYS`  | `3`           | Defined, but not read by the app yet                                                                 |
 
 The stale time of the sections (30 minutes for `skills` and `skillqueue`) is fixed in the app and cannot be changed with a setting.
 
