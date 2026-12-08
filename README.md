@@ -62,7 +62,7 @@ ______________________________________________________________________
 ## 📦 Installation
 
 > [!IMPORTANT]
-> **Requirements:** Alliance Auth **5.2** or newer, Python 3.12 to 3.14.
+> **Requirements:** Alliance Auth **5.5** or newer, Python 3.12 to 3.14.
 > AA Skillfarm uses [django-eveonline-sde](https://pypi.org/project/django-eveonline-sde/) for EVE static data and [django-ninja](https://pypi.org/project/django-ninja/) for its API; both are installed automatically.
 
 ### 1. Install the package
