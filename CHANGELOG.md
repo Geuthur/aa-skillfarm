@@ -40,6 +40,7 @@ Section Order:
 
 ### Changed
 
+- Requires Alliance Auth 5.5 or newer and django-eveonline-sde 2.0 or newer
 - README: new layout with feature table, screenshot grid, step-by-step installation, permission and settings tables with current defaults and an update guide; translation details for developers moved to CONTRIBUTING.md
 - Settings: removed `SKILLFARM_LOGGER_USE` and `SKILLFARM_CHAR_MAX_INACTIVE_DAYS`, the app never read them
 - Frontend: aa-geuthur-react 2.0.0
