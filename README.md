@@ -1,127 +1,139 @@
-# Skillfarm module for AllianceAuth.<a name="aa-skillfarm"></a>
+<div align="center">
 
-![Release](https://img.shields.io/pypi/v/aa-skillfarm?label=release)
-![Licence](https://img.shields.io/github/license/geuthur/aa-skillfarm)
-![Python](https://img.shields.io/pypi/pyversions/aa-skillfarm)
-![Django](https://img.shields.io/pypi/frameworkversions/django/aa-skillfarm.svg?label=django)
+# 📚 AA Skillfarm
+
+**Skill queue and extraction tracker for [Alliance Auth](https://gitlab.com/allianceauth/allianceauth).**
+See which skillfarm characters are training, which skills are ready to extract and what the farm earns.
+
+[![Release](https://img.shields.io/pypi/v/aa-skillfarm?label=release)](https://pypi.org/project/aa-skillfarm/)
+[![Python](https://img.shields.io/pypi/pyversions/aa-skillfarm)](https://pypi.org/project/aa-skillfarm/)
+[![Django](https://img.shields.io/pypi/frameworkversions/django/aa-skillfarm.svg?label=django)](https://pypi.org/project/aa-skillfarm/)
+[![License](https://img.shields.io/github/license/geuthur/aa-skillfarm)](LICENSE)
 [![React](https://img.shields.io/badge/React-19-61dafb.svg)](frontend/)
-[![pre-commit.ci status](https://results.pre-commit.ci/badge/github/Geuthur/aa-skillfarm/master.svg)](https://results.pre-commit.ci/latest/github/Geuthur/aa-skillfarm/master)
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![Tests](https://github.com/Geuthur/aa-skillfarm/actions/workflows/autotester.yml/badge.svg)](https://github.com/Geuthur/aa-skillfarm/actions/workflows/autotester.yml)
+<br>
+[![Checks](https://github.com/Geuthur/aa-skillfarm/actions/workflows/autotester.yml/badge.svg)](https://github.com/Geuthur/aa-skillfarm/actions/workflows/autotester.yml)
 [![codecov](https://codecov.io/gh/Geuthur/aa-skillfarm/graph/badge.svg?token=oFZPpgIXz4)](https://codecov.io/gh/Geuthur/aa-skillfarm)
+[![pre-commit.ci status](https://results.pre-commit.ci/badge/github/Geuthur/aa-skillfarm/master.svg)](https://results.pre-commit.ci/latest/github/Geuthur/aa-skillfarm/master)
 [![Translation status](https://weblate.geuthur.de/widget/allianceauth/aa-skillfarm/svg-badge.svg)](https://weblate.geuthur.de/engage/allianceauth/)
 
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W7W810Q5J4)
+[Features](#-features) · [Screenshots](#-screenshots) · [Installation](#-installation) · [Permissions](#-permissions) · [Settings](#%EF%B8%8F-settings) · [Updating](#-updating) · [Translations](#-translations)
 
-The Skillfarm Tracker Module for Alliance Auth tracks skill queues, sends notifications if skills finished and highlights them, making skill management easier for Skillfarms.
+![Dashboard](https://raw.githubusercontent.com/geuthur/aa-skillfarm/master/docs/images/dashboard.png)
+
+</div>
 
 ______________________________________________________________________
 
-<!-- mdformat-toc start --slug=github --maxlevel=6 --minlevel=2 -->
+## ✨ Features
 
-- [Features](#features)
-- [Highlights](#highlights)
-- [Installation](#installation)
-  - [Step 1 - Install the Package](#step-1---install-the-package)
-  - [Step 2 - Configure Alliance Auth](#step-2---configure-alliance-auth)
-  - [Step 3 - Add the Scheduled Tasks](#step-3---add-the-scheduled-tasks)
-  - [Step 3.1 - (Optional) Add own Logger File](#step-31---optional-add-own-logger-file)
-  - [Step 4 - Migrate & Preload EVE SDE Data](#step-4---migrate--preload-eve-sde-data)
-  - [Step 4.1 - Migrate App and collect static](#step-41---migrate-app-and-collect-static)
-  - [Step 5 - Setting up Permissions](#step-5---setting-up-permissions)
-  - [Step 6 - (Optional) Setting up Compatibilies](#step-6---optional-setting-up-compatibilies)
-- [Translations](#translations)
-- [Contributing](#contributing)
+|     | Area               | What you get                                                                                                                                                                   |
+| :-: | :----------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🧑‍🌾  | **My Characters**  | Table of your skillfarm characters with the current training skill and progress, ready extractions, total SP and last sync, plus a skill queue and a skill setup per character |
+| 🧬  | **Skill setup**    | Choose which trained skills a character farms. Only these count as extractions (a farmed skill trained to level V)                                                             |
+| 🔔  | **Notifications**  | Once a day, a message about finished extractions of characters with notifications switched on, sent to the owner's main character                                              |
+| 🌐  | **Overview**       | All users with visible skillfarm characters and their training counts, one page per user                                                                                       |
+| 🔍  | **Skill Search**   | Type at least three letters and see which characters have a matching skill, with trained level and SP                                                                          |
+| 🧮  | **Calculator**     | Injector revenue, extractor and PLEX costs and net profit from market prices, with editable prices and amounts                                                                 |
+| 🛠️  | **Administration** | Audits of all characters with inspection, statistics, corporations with their unregistered characters, and update tasks                                                        |
 
-<!-- mdformat-toc end -->
+**Everywhere**
 
-## Features<a name="features"></a>
+- 🔎 Filter by training state (active, paused), extraction state (pending, reviewed) and search by character or corporation
+- ✅ Mark ready extractions or a paused queue as reviewed, for one character or for all at once
+- ⚠️ Hint when characters have no active training queue
+- 🔄 Update status for every section, manual update per character from the settings page
+- 🔕 Notifications per character, and a per-user setting to disable all of them
+- 📋 Copy button next to the character name to search the pilot in game
+- 🔗 Characters can also be added through CharLink if it is installed
+- 🌍 Translated into several languages via Weblate
 
-- Graphical Design
-- Characters Overview
-- Skillfarm Information Sheet
-  - Filtered Skillqueue
-  - Filtered Skills
-  - Highlight finished Skills
-  - No Active Training hint
-- Filter Skills for each Character
-- Notification System
-- Enable/Disable Characters
+## 📸 Screenshots
 
-## Highlights<a name="highlights"></a>
+<table>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/geuthur/aa-skillfarm/master/docs/images/skillqueue.png" alt="Character Skillqueue" width="400"><br><b>Character skill queue</b></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/geuthur/aa-skillfarm/master/docs/images/skillsetup.png" alt="Character Skillsetup" width="400"><br><b>Skill setup</b></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="https://raw.githubusercontent.com/geuthur/aa-skillfarm/master/docs/images/calculator.png" alt="Skill Calculator" width="400"><br><b>Calculator</b></td>
+  </tr>
+</table>
 
-![Image: dashbaord]
-![Image: skillqueue]
-![Image: skillsetup]
-![Image: calculator]
+## 📦 Installation
 
-## Installation<a name="installation"></a>
+> [!IMPORTANT]
+> **Requirements:** Alliance Auth **5.2** or newer, Python 3.12 to 3.14.
+> AA Skillfarm uses [django-eveonline-sde](https://pypi.org/project/django-eveonline-sde/) for EVE static data and [django-ninja](https://pypi.org/project/django-ninja/) for its API; both are installed automatically.
 
-> [!NOTE]
-> AA Skillfarm needs at least Alliance Auth v5
-> Please make sure to update your Alliance Auth before you install this APP
+### 1. Install the package
 
-### Step 1 - Install the Package<a name="step-1---install-the-package"></a>
-
-Make sure you're in your virtual environment (venv) of your Alliance Auth then install the pakage.
+Activate the virtual environment of your Alliance Auth, then:
 
 ```shell
 pip install aa-skillfarm
 ```
 
-### Step 2 - Configure Alliance Auth<a name="step-2---configure-alliance-auth"></a>
-
-Configure your Alliance Auth settings (`local.py`) as follows:
+### 2. Add the apps to `local.py`
 
 ```python
-INSTALLED_APPS = [
-    # other apps
-    "eve_sde",  # only if it not already existing
+INSTALLED_APPS += [
+    "eve_sde",  # skip if already installed
     "skillfarm",
-    # other apps?
 ]
 
-# This line is right below the `INSTALLED_APPS` list, if not already exist!
+# Required by eve_sde, skip if already present
 INSTALLED_APPS = ["modeltranslation"] + INSTALLED_APPS
 ```
 
-### Step 3 - Add the Scheduled Tasks<a name="step-3---add-the-scheduled-tasks"></a>
-
-To set up the Scheduled Tasks add following code to your `local.py`
+### 3. Add the scheduled tasks to `local.py`
 
 ```python
 if "skillfarm" in INSTALLED_APPS:
     CELERYBEAT_SCHEDULE["AA Skillfarm :: Update All Skillfarm"] = {
         "task": "skillfarm.tasks.update_all_skillfarm",
-        "schedule": 1800,
+        "schedule": 1800,  # every 30 minutes
     }
-
     CELERYBEAT_SCHEDULE["AA Skillfarm :: Check Skillfarm Notification"] = {
         "task": "skillfarm.tasks.check_skillfarm_notifications",
-        "schedule": crontab(minute=0, hour="*/24"),
+        "schedule": crontab(minute=0, hour="*/24"),  # daily at 00:00 UTC
     }
-
     CELERYBEAT_SCHEDULE["AA Skillfarm :: Update All Prices"] = {
         "task": "skillfarm.tasks.update_all_prices",
-        "schedule": crontab(minute=0, hour="0"),
+        "schedule": crontab(minute=0, hour="0"),  # daily at 00:00 UTC
     }
-```
 
-This also only need to be added if it is not already!
-
-```python
+# Skip if you already have it
 if "eve_sde" in INSTALLED_APPS:
-    # Run at 12:00 UTC each day
     CELERYBEAT_SCHEDULE["EVE SDE :: Check for SDE Updates"] = {
         "task": "eve_sde.tasks.check_for_sde_updates",
-        "schedule": crontab(minute="0", hour="12"),
+        "schedule": crontab(minute="0", hour="12"),  # daily 12:00 UTC
     }
 ```
 
-### Step 3.1 - (Optional) Add own Logger File<a name="step-31---optional-add-own-logger-file"></a>
+### 4. Migrate, load the SDE and prices, and collect static files
 
-To set up the Logger add following code to your `local.py`
-Ensure that you have writing permission in logs folder.
+```shell
+python manage.py migrate eve_sde   # skip if already migrated
+python manage.py migrate skillfarm
+python manage.py esde_load_sde            # once, skip if already loaded
+python manage.py skillfarm_load_prices    # preloads the prices for the calculator
+python manage.py collectstatic --noinput
+```
+
+Run `skillfarm_load_prices` after `esde_load_sde`: it needs the SDE types of Skill Injector, Skill Extractor and PLEX.
+
+### 5. Restart Alliance Auth
+
+Restart your supervisor services (or containers) so the workers pick up the new tasks.
+
+### 6. Give permissions and add characters
+
+Give your members `skillfarm.basic_access` (see [Permissions](#-permissions)), then each user adds their characters with **Add Character** in the menu of the app. It asks for the ESI scopes `esi-skills.read_skills.v1` and `esi-skills.read_skillqueue.v1`.
+
+<details>
+<summary><b>Optional: own log file</b></summary>
+
+Make sure Alliance Auth can write to the `log` folder.
 
 ```python
 LOGGING["handlers"]["skillfarm_file"] = {
@@ -138,62 +150,54 @@ LOGGING["loggers"]["extensions.skillfarm"] = {
 }
 ```
 
-### Step 4 - Migrate & Preload EVE SDE Data<a name="step-4---migrate--preload-eve-sde-data"></a>
+</details>
 
-AA Skillfarm uses EVE SDE data to map IDs to names for EveTypes. You will need to preload some data from SDE once.
+## 🔐 Permissions
+
+> [!NOTE]
+> Every page and every API call requires `basic_access`. The other permissions do not include it.
+
+| Permission     | Who should get it | Grants                                                                                                                                                                                         |
+| :------------- | :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `basic_access` | All members       | Use the app and manage their own characters                                                                                                                                                    |
+| `corp_access`  | Corp leadership   | See all skillfarm characters of the own corporation (corporation of the main character) and the own corporation in the Administration. Read-only: managing stays limited to the own characters |
+| `admin_access` | Admins            | See and manage all characters, use the Administration (audits, inspection, statistics, update of a single character)                                                                           |
+
+Some actions are only for superusers, whatever permissions they have: force refresh, queueing the update of all characters or of the prices, and deleting a character from the Administration.
+
+## ⚙️ Settings
+
+All settings are optional and go into `local.py`.
+
+| Setting                             | Default       | Description                                                                                          |
+| :---------------------------------- | :------------ | :--------------------------------------------------------------------------------------------------- |
+| `SKILLFARM_APP_NAME`                | `"Skillfarm"` | Name of the app in the menu                                                                          |
+| `SKILLFARM_TASKS_TIME_LIMIT`        | `7200`        | Time in seconds after which a task times out                                                         |
+| `SKILLFARM_BULK_METHODS_BATCH_SIZE` | `500`         | Database rows per batch when saving skills and skill queues. Lower it on `max_allowed_packet` errors |
+| `SKILLFARM_PRICE_SOURCE_ID`         | `60003760`    | Station ID the base prices are fetched for (default: Jita 4-4)                                       |
+
+The stale time of the sections (30 minutes for `skills` and `skillqueue`) is fixed in the app and cannot be changed with a setting.
+
+## 🔄 Updating
 
 ```shell
-python manage.py migrate eve_sde
-python manage.py esde_load_sde
-```
-
-### Step 4.1 - Migrate App and collect static<a name="step-41---migrate-app-and-collect-static"></a>
-
-Migrate the app and collect static.
-
-```shell
+pip install -U aa-skillfarm
 python manage.py migrate skillfarm
-python manage.py skillfarm_load_prices
 python manage.py collectstatic --noinput
 ```
 
-### Step 5 - Setting up Permissions<a name="step-5---setting-up-permissions"></a>
+Then restart Alliance Auth. Check the [CHANGELOG](CHANGELOG.md) for breaking changes first.
 
-With the Following IDs you can set up the permissions for the Skillfarm
-
-| ID             | Description                                      |                                                                                                                                              |
-| :------------- | :----------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------- |
-| `basic_access` | Can access the Skillfarm module                  | All Members with the Permission can access the Skillfarm.                                                                                    |
-| `corp_access`  | Has access to all characters in the corporation. | Can see all Skillfarm Characters from own Corporation. Read-only: managing stays limited to the own characters.                              |
-| `admin_access` | Has access to all characters                     | Can see all Skillfarm Characters and use the Administration. Global update tasks, force refresh and deleting characters stay superuser-only. |
-
-### Step 6 - (Optional) Setting up Compatibilies<a name="step-6---optional-setting-up-compatibilies"></a>
-
-The Following Settings can be setting up in the `local.py`
-
-| Setting Name                | Descriptioon                                             | Default       |
-| --------------------------- | -------------------------------------------------------- | ------------- |
-| `SKILLFARM_APP_NAME`        | Set the name of the APP                                  | `"Skillfarm"` |
-| `SKILLFARM_PRICE_SOURCE_ID` | Set Station ID for fetching base prices. Default is Jita | `60003760`    |
-
-Advanced Settings: Stale Status for Each Section
-
-- SKILLFARM_STALE_TYPES = `{     "skills": 30,     "skillqueue": 30, }` - Defines the stale status duration (in minutes) for each section.
-
-## Translations<a name="translations"></a>
+## 🌍 Translations
 
 [![Translations](https://weblate.geuthur.de/widget/allianceauth/aa-skillfarm/multi-auto.svg)](https://weblate.geuthur.de/engage/allianceauth/)
 
-Help us translate this app into your language or improve existing translations. Join our team!"
+Help translate AA Skillfarm into your language on [Weblate](https://weblate.geuthur.de/engage/allianceauth/).
 
-The texts of the app live in the namespace `translation` (`frontend/i18n/<lng>/translation.json`). The shared frontend components (tables, modals, menu, loaders) come from the npm package [aa-geuthur-react](https://github.com/Geuthur/aa-geuthur-react); their texts live in the namespace `aa-geuthur-react`, which the package bundles and registers with i18next itself, so the app neither copies nor loads them. Both are translated on Weblate, the package in its own component. Only `en` holds the English text; the other language files hold only real translations as Weblate writes them, and missing keys fall back to English at runtime (`fallbackLng: "en"`).
+## 🤝 Contributing
 
-## Contributing<a name="contributing"></a>
+Bug reports and ideas are welcome in the [issues](https://github.com/Geuthur/aa-skillfarm/issues). Before a pull request, please read the [contribution guidelines](CONTRIBUTING.md).
 
-You want to improve the project?
-Please ensure you read the [contribution guidelines](https://github.com/Geuthur/aa-skillfarm/blob/master/CONTRIBUTING.md)
+If you like the app, you can support it here:
 
-[image: calculator]: https://raw.githubusercontent.com/geuthur/aa-skillfarm/master/docs/images/calculator.png "Skill Calculator"
-[image: dashbaord]: https://raw.githubusercontent.com/geuthur/aa-skillfarm/master/docs/images/dashbaord.png "Dashboard"
-[image: skillqueue]: https://raw.githubusercontent.com/geuthur/aa-skillfarm/master/docs/images/skillqueue.png "Character Skillqueue"
-[image: skillsetup]: https://raw.githubusercontent.com/geuthur/aa-skillfarm/master/docs/images/skillsetup.png "Character Skillsetup"
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W7W810Q5J4)
