@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: AA Skillfarm\n"
 "Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/alliance-auth/aa-"
 "skillfarm/\n"
-"POT-Creation-Date: 2026-11-24 10:18+0100\n"
+"POT-Creation-Date: 2026-12-09 23:02+0100\n"
 "PO-Revision-Date: 2026-01-10 15:38+0000\n"
 "Last-Translator: Geuthur <geuthur@users.noreply.github.com>\n"
 "Language-Team: Italian <https://weblate.geuthur.de/projects/allianceauth/aa-"
@@ -99,6 +99,9 @@ msgid "Overview"
 msgstr ""
 
 msgid "My Characters"
+msgstr ""
+
+msgid "Skill Search"
 msgstr ""
 
 msgid "Calculator"
