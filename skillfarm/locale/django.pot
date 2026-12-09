@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA Skillfarm\n"
 "Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/alliance-auth/aa-skillfarm/\n"
-"POT-Creation-Date: 2026-11-24 10:18+0100\n"
+"POT-Creation-Date: 2026-12-09 13:38+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -129,18 +129,22 @@ msgid "My Characters"
 msgstr ""
 
 #: skillfarm/api/general.py:51
+msgid "Skill Search"
+msgstr ""
+
+#: skillfarm/api/general.py:55
 msgid "Calculator"
 msgstr ""
 
-#: skillfarm/api/general.py:71
+#: skillfarm/api/general.py:75
 msgid "Settings"
 msgstr ""
 
-#: skillfarm/api/general.py:82
+#: skillfarm/api/general.py:86
 msgid "Add Character"
 msgstr ""
 
-#: skillfarm/api/general.py:91
+#: skillfarm/api/general.py:95
 msgid "Administration"
 msgstr ""
 
