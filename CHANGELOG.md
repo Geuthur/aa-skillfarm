@@ -28,19 +28,21 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [5.1.0] - 2026-12-09
+
 ### Added
 
-- [ADD] Skill Search page (`/skills/`): type at least three letters and see your characters with a matching skill, grouped by skill, with trained level and SP; users with `corp_access` or `admin_access` can switch off "Only my characters" to search all visible characters
-- [ADD] Copy button next to the character name in the character table, the skill queue and the skill search, to search the pilot in game
+- Skill Search page (`/skills/`): type at least three letters and see your characters with a matching skill, grouped by skill, with trained level and SP; users with `corp_access` or `admin_access` can switch off "Only my characters" to search all visible characters
+- Copy button next to the character name in the character table, the skill queue and the skill search, to search the pilot in game
 
 ### Fixed
 
 - Security (dev only): `i18next-scanner` uses the app's i18next through `overrides` instead of its bundled i18next 23 (GHSA-6jcc-5g8w-32mx); new plural keys get `_one`/`_other` instead of `_plural`; minimatch 11.0.10 (GHSA-3924-r96c-gp9w)
-- [FIX] Migrations depend on `eveonline.0019_v5squash` instead of older migrations that Alliance Auth 6 no longer ships
+- Migrations depend on `eveonline.0019_v5squash` instead of older migrations that Alliance Auth 6 no longer ships
 
 ### Changed
 
-- Requires Alliance Auth 5.5 or newer and django-eveonline-sde 2.0 or newer
+- Requires Alliance Auth 5.5 or newer, django-eveonline-sde 2.0 or newer and Python 3.12 or newer
 - README: new layout with feature table, screenshot grid, step-by-step installation, permission and settings tables with current defaults and an update guide; translation details for developers moved to CONTRIBUTING.md
 - Use the Alliance Auth proxy model `User` instead of Django's original
 - Settings: removed `SKILLFARM_LOGGER_USE` and `SKILLFARM_CHAR_MAX_INACTIVE_DAYS`, the app never read them
@@ -48,7 +50,6 @@ Section Order:
 - Frontend tests: `setupTests.ts` and `tsconfig.app.json` match the app template (i18n in tests returns the keys without loading the English file, jest-dom types for Vitest)
 - CI: checks run only on pull requests and pushes to `master`; the separate PyPI build test workflow is removed, `release.yml` builds the package on release
 - CI: Python tests run on 3.12 to 3.14 (3.10 and 3.11 dropped) and also against MySQL 9.7
-- Requires Python 3.12 or newer
 - pre-commit targets Python 3.12 (pyupgrade, black, blacken-docs, pylint), `tox.ini` no longer lists Python 3.11
 - Tests: new tox environment `allianceauth-development` (`make tox-tests-development`) and non-blocking CI job "AA Development" test against Alliance Auth 6 / Django 6
 - CI: non-blocking job "AA Migration" upgrades a MariaDB database from the last release on Alliance Auth 5 to the current code on Alliance Auth 6 and checks that the data is kept
@@ -931,5 +932,6 @@ This will load all necessary prices
 [4.0.2]: https://github.com/Geuthur/aa-skillfarm/compare/v4.0.1...v4.0.2 "v4.0.2"
 [4.1.0]: https://github.com/Geuthur/aa-skillfarm/compare/v4.0.2...v4.1.0 "v4.1.0"
 [5.0.0]: https://github.com/Geuthur/aa-skillfarm/compare/v4.1.0...v5.0.0 "v5.0.0"
-[in development]: https://github.com/Geuthur/aa-skillfarm/compare/v5.0.0...HEAD "In Development"
+[5.1.0]: https://github.com/Geuthur/aa-skillfarm/compare/v5.0.0...v5.1.0 "v5.1.0"
+[in development]: https://github.com/Geuthur/aa-skillfarm/compare/v5.1.0...HEAD "In Development"
 [report any issues]: https://github.com/Geuthur/aa-skillfarm/issues "report any issues"

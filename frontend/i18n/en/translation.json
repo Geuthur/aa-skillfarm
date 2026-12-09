@@ -362,5 +362,15 @@
   "Only the first {{shown}} matching skills are shown. Refine the search to see others.": "Only the first {{shown}} matching skills are shown. Refine the search to see others.",
   "Only my characters": "Only my characters",
   "Enter at least {{min}} letters of a skill to see which of your characters have it and at which level.": "Enter at least {{min}} letters of a skill to see which of your characters have it and at which level.",
-  "None of your characters has a skill with this name.": "None of your characters has a skill with this name."
+  "None of your characters has a skill with this name.": "None of your characters has a skill with this name.",
+  "{{count}} skill extraction ready for extraction (Pending Review)": "{{count}} skill extraction ready for extraction (Pending Review)",
+  "{{count}} skill extraction ready for extraction (Pending Review)_plural": "{{count}} skill extraction ready for extraction (Pending Review)",
+  "{{count}} Ready": "{{count}} Ready",
+  "{{count}} Ready_plural": "{{count}} Ready",
+  "{{count}} skill extraction ready (Reviewed{{at}})": "{{count}} skill extraction ready (Reviewed{{at}})",
+  "{{count}} skill extraction ready (Reviewed{{at}})_plural": "{{count}} skill extraction ready (Reviewed{{at}})",
+  "{{count}} Reviewed": "{{count}} Reviewed",
+  "{{count}} Reviewed_plural": "{{count}} Reviewed",
+  "{{count}} Characters have no active training queue!": "{{count}} Characters have no active training queue!",
+  "{{count}} Characters have no active training queue!_plural": "{{count}} Characters have no active training queue!"
 }
