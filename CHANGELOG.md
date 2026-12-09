@@ -34,6 +34,7 @@ Section Order:
 
 ### Fixed
 
+- [FIX] Log entries show the calling module again (e.g. `skillfarm.tasks`) instead of `skillfarm.providers` for every message: `AppLogger` names each entry after the module it comes from
 - Translations: removed duplicate English keys that Weblate reported as duplicate strings (old non-plural key and `_plural` key next to their `_one`/`_other` keys)
 
 ## [5.1.0] - 2026-12-09
