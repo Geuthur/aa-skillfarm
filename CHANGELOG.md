@@ -28,6 +28,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Fixed
+
+- Translations: removed duplicate English keys that Weblate reported as duplicate strings (old non-plural key and `_plural` key next to their `_one`/`_other` keys)
+
 ## [5.1.0] - 2026-12-09
 
 ### Added
