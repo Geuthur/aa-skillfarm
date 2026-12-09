@@ -28,6 +28,14 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Added
+
+- Test: the English translation template must not contain `_plural` keys or a plain key next to its `_one`/`_other` forms (Weblate reports them as duplicate strings)
+
+### Fixed
+
+- Translations: removed duplicate English keys that Weblate reported as duplicate strings (old non-plural key and `_plural` key next to their `_one`/`_other` keys)
+
 ## [5.1.0] - 2026-12-09
 
 ### Added
