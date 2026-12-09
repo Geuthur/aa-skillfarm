@@ -3,11 +3,8 @@
 # Third Party
 from evesde_factory.utils import add_character_to_user
 
-# Django
-from django.contrib.auth.models import User
-
 # Alliance Auth
-from allianceauth.authentication.models import CharacterOwnership
+from allianceauth.authentication.models import CharacterOwnership, User
 from allianceauth.eveonline.models import EveCharacter
 
 # AA Skillfarm

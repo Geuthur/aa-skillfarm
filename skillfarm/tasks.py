@@ -5,7 +5,6 @@ import requests
 from celery import Task, shared_task
 
 # Django
-from django.contrib.auth.models import User
 from django.core.exceptions import ObjectDoesNotExist
 from django.db.models import Min
 from django.db.utils import Error
@@ -13,6 +12,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 # Alliance Auth
+from allianceauth.authentication.models import User
 from allianceauth.services.tasks import QueueOnce
 
 # AA Skillfarm
