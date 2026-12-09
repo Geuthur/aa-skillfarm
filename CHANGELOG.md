@@ -28,26 +28,20 @@ Section Order:
 
 <!-- Your changes go here -->
 
-### Added
-
-- Test: the English translation template must not contain `_plural` keys or a plain key next to its `_one`/`_other` forms (Weblate reports them as duplicate strings)
-
-### Fixed
-
-- [FIX] Log entries show the calling module again (e.g. `skillfarm.tasks`) instead of `skillfarm.providers` for every message: `AppLogger` names each entry after the module it comes from
-- Translations: removed duplicate English keys that Weblate reported as duplicate strings (old non-plural key and `_plural` key next to their `_one`/`_other` keys)
-
 ## [5.1.0] - 2026-12-09
 
 ### Added
 
 - Skill Search page (`/skills/`): type at least three letters and see your characters with a matching skill, grouped by skill, with trained level and SP; users with `corp_access` or `admin_access` can switch off "Only my characters" to search all visible characters
 - Copy button next to the character name in the character table, the skill queue and the skill search, to search the pilot in game
+- Test: the English translation template must not contain `_plural` keys or a plain key next to its `_one`/`_other` forms (Weblate reports them as duplicate strings)
 
 ### Fixed
 
 - Security (dev only): `i18next-scanner` uses the app's i18next through `overrides` instead of its bundled i18next 23 (GHSA-6jcc-5g8w-32mx); new plural keys get `_one`/`_other` instead of `_plural`; minimatch 11.0.10 (GHSA-3924-r96c-gp9w)
 - Migrations depend on `eveonline.0019_v5squash` instead of older migrations that Alliance Auth 6 no longer ships
+- Log entries show the calling module again (e.g. `skillfarm.tasks`) instead of `skillfarm.providers` for every message: `AppLogger` names each entry after the module it comes from
+- Translations: removed duplicate English keys that Weblate reported as duplicate strings (old non-plural key and `_plural` key next to their `_one`/`_other` keys)
 
 ### Changed
 
