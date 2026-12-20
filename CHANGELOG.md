@@ -28,6 +28,8 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [5.3.0] - 2026-12-20
+
 ### Fixed
 
 - Dark blue buttons have readable text in the light theme
@@ -955,5 +957,6 @@ This will load all necessary prices
 [5.0.0]: https://github.com/Geuthur/aa-skillfarm/compare/v4.1.0...v5.0.0 "v5.0.0"
 [5.1.0]: https://github.com/Geuthur/aa-skillfarm/compare/v5.0.0...v5.1.0 "v5.1.0"
 [5.2.0]: https://github.com/Geuthur/aa-skillfarm/compare/v5.1.0...v5.2.0 "v5.2.0"
-[in development]: https://github.com/Geuthur/aa-skillfarm/compare/v5.2.0...HEAD "In Development"
+[5.3.0]: https://github.com/Geuthur/aa-skillfarm/compare/v5.2.0...v5.3.0 "v5.3.0"
+[in development]: https://github.com/Geuthur/aa-skillfarm/compare/v5.3.0...HEAD "In Development"
 [report any issues]: https://github.com/Geuthur/aa-skillfarm/issues "report any issues"
