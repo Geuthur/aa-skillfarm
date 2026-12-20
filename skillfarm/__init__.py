@@ -1,6 +1,6 @@
 """Initialize the app"""
 
-__version__ = "5.2.0"
+__version__ = "5.2.1"
 __title__ = "Skillfarm"
 
 __package_name__ = "aa-skillfarm"
