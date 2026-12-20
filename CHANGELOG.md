@@ -28,9 +28,15 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [5.2.0] - 2026-12-20
+
 ### Fixed
 
-- [FIX] Weblate project slug in `.make/config.ini` is `allianceauth` (was `alliance-auth`), so `Report-Msgid-Bugs-To` in the translation files points to the right Weblate page
+- Weblate project slug in `.make/config.ini` is `allianceauth` (was `alliance-auth`), so `Report-Msgid-Bugs-To` in the translation files points to the right Weblate page
+
+### Changed
+
+- Frontend: aa-geuthur-react 2.0.1, the language files are revalidated on every page load, so new translations show up without a hard reload
 
 ## [5.1.0] - 2026-12-09
 
@@ -940,5 +946,6 @@ This will load all necessary prices
 [4.1.0]: https://github.com/Geuthur/aa-skillfarm/compare/v4.0.2...v4.1.0 "v4.1.0"
 [5.0.0]: https://github.com/Geuthur/aa-skillfarm/compare/v4.1.0...v5.0.0 "v5.0.0"
 [5.1.0]: https://github.com/Geuthur/aa-skillfarm/compare/v5.0.0...v5.1.0 "v5.1.0"
-[in development]: https://github.com/Geuthur/aa-skillfarm/compare/v5.1.0...HEAD "In Development"
+[5.2.0]: https://github.com/Geuthur/aa-skillfarm/compare/v5.1.0...v5.2.0 "v5.2.0"
+[in development]: https://github.com/Geuthur/aa-skillfarm/compare/v5.2.0...HEAD "In Development"
 [report any issues]: https://github.com/Geuthur/aa-skillfarm/issues "report any issues"
