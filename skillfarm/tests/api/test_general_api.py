@@ -347,7 +347,7 @@ class TestGeneralApiEndpoints(AuthTestCase):
 
     def test_get_user_character_statuses_should_return_missing_characters(self):
         # Test Data
-        # Third Party
+        # Alliance Auth (External Libs)
         from evesde_factory.allianceauth import EveCharacterFactory
         from evesde_factory.utils import add_character_to_user
 

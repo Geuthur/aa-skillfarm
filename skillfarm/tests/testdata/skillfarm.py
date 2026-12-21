@@ -2,6 +2,10 @@
 import factory
 import factory.fuzzy
 
+# Django
+from django.utils import timezone
+
+# Alliance Auth (External Libs)
 # AA EVE SDE Factory
 from evesde_factory.allianceauth import (
     BaseMetaFactory,
@@ -10,9 +14,6 @@ from evesde_factory.allianceauth import (
 )
 from evesde_factory.eve_sde import ItemTypeFactory
 from evesde_factory.utils import add_character_to_user
-
-# Django
-from django.utils import timezone
 
 # AA Skillfarm
 # AA SkillFarm
