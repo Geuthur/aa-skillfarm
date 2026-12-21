@@ -4,7 +4,7 @@
 import re
 from pathlib import Path
 
-# Third Party
+# Alliance Auth (External Libs)
 from evesde_factory.allianceauth import EveCharacterFactory, EveCorporationInfoFactory
 
 # AA Skillfarm

@@ -1,11 +1,11 @@
 # Third Party
 # AA EVE SDE Factory
-# Third Party
-from evesde_factory.utils import add_character_to_user
-
 # Alliance Auth
 from allianceauth.authentication.models import CharacterOwnership, User
 from allianceauth.eveonline.models import EveCharacter
+
+# Alliance Auth (External Libs)
+from evesde_factory.utils import add_character_to_user
 
 # AA Skillfarm
 from skillfarm.models.skillfarmaudit import (

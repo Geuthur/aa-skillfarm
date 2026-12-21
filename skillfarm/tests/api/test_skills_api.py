@@ -2,12 +2,12 @@
 from http import HTTPStatus
 from unittest.mock import patch
 
-# Third Party
-from evesde_factory.allianceauth import EveCharacterFactory, EveCorporationInfoFactory
-from evesde_factory.eve_sde import ItemTypeFactory
-
 # Django
 from django.urls import reverse
+
+# Alliance Auth (External Libs)
+from evesde_factory.allianceauth import EveCharacterFactory, EveCorporationInfoFactory
+from evesde_factory.eve_sde import ItemTypeFactory
 
 # AA Skillfarm
 from skillfarm.tests import AuthTestCase

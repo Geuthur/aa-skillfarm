@@ -5,7 +5,6 @@ from unittest.mock import patch
 # Third Party
 import pook
 from aiopenapi3 import RequestError
-from evesde_factory.eve_sde import ItemTypeFactory
 
 # Alliance Auth
 from esi.exceptions import (
@@ -13,6 +12,9 @@ from esi.exceptions import (
     ESIErrorLimitException,
     HTTPServerError,
 )
+
+# Alliance Auth (External Libs)
+from evesde_factory.eve_sde import ItemTypeFactory
 
 # AA Skillfarm
 from skillfarm.models.helpers.update_manager import CharacterUpdateSection

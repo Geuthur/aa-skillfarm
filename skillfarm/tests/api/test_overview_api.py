@@ -1,11 +1,11 @@
 # Standard Library
 from http import HTTPStatus
 
-# Third Party
-from evesde_factory.allianceauth import EveCharacterFactory, EveCorporationInfoFactory
-
 # Django
 from django.urls import reverse
+
+# Alliance Auth (External Libs)
+from evesde_factory.allianceauth import EveCharacterFactory, EveCorporationInfoFactory
 
 # AA Skillfarm
 from skillfarm.models.skillfarmaudit import SkillFarmAudit

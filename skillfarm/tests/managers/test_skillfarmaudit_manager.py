@@ -1,12 +1,12 @@
-# Third Party
+# Django
+from django.utils import timezone
+
+# Alliance Auth (External Libs)
 from evesde_factory.allianceauth import (
     EveCharacterFactory,
     EveCorporationInfoFactory,
     UserFactory,
 )
-
-# Django
-from django.utils import timezone
 
 # AA Skillfarm
 from skillfarm.models.helpers.update_manager import CharacterUpdateSection, UpdateStatus

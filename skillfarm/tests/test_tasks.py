@@ -7,8 +7,6 @@ import pook
 from aiopenapi3 import RequestError
 from celery import Task, states
 from celery.exceptions import Retry
-from evesde_factory.allianceauth import EveCharacterFactory
-from evesde_factory.utils import add_character_to_user
 
 # Django
 from django.core.cache import cache
@@ -23,6 +21,10 @@ from esi.exceptions import (
     ESIErrorLimitException,
     HTTPServerError,
 )
+
+# Alliance Auth (External Libs)
+from evesde_factory.allianceauth import EveCharacterFactory
+from evesde_factory.utils import add_character_to_user
 
 # AA Skillfarm
 from skillfarm import tasks

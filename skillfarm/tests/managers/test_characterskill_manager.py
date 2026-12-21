@@ -4,6 +4,8 @@ from unittest.mock import MagicMock
 
 # Third Party
 import pook
+
+# Alliance Auth (External Libs)
 from evesde_factory.eve_sde import ItemTypeFactory
 
 # AA Skillfarm

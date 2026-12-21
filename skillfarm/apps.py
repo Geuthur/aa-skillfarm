@@ -17,6 +17,6 @@ class SkillfarmConfig(AppConfig):
     verbose_name = f"Skillfarm v{__version__}"
 
     def ready(self) -> None:
-        # AA Skillfarm
         # pylint: disable=unused-import, import-outside-toplevel
+        # AA Skillfarm
         from skillfarm import checks
