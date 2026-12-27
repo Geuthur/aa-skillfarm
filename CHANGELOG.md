@@ -28,12 +28,14 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [5.2.2] - 2026-12-27
+
 ### Changed
 
-- [CHANGE] ESI compatibility date raised to `2026-11-19`
-- [CHANGE] The translation scanner strips TypeScript with Vite; the unmaintained `i18next-scanner-typescript` is removed
-- [CHANGE] CI: pull requests test the required combinations and Python 3.14 (6 jobs instead of 17); all combinations, Alliance Auth 6 and the migration check run weekly, by hand and in release pull requests
-- [CHANGE] Ruff replaces flake8, isort, black, pyupgrade, yesqa, black-disable-checker, pygrep-hooks and the pre-commit hooks `check-ast`, `debug-statements` and `check-builtin-literals`; `.flake8` and `.isort.cfg` move to `.ruff.toml`; pylint runs on all CPU cores (`--jobs=0`)
+- ESI compatibility date raised to `2026-11-19`
+- The translation scanner strips TypeScript with Vite; the unmaintained `i18next-scanner-typescript` is removed
+- CI: pull requests test the required combinations and Python 3.14 (6 jobs instead of 17); all combinations, Alliance Auth 6 and the migration check run weekly, by hand and in release pull requests
+- Ruff replaces flake8, isort, black, pyupgrade, yesqa, black-disable-checker, pygrep-hooks and the pre-commit hooks `check-ast`, `debug-statements` and `check-builtin-literals`; `.flake8` and `.isort.cfg` move to `.ruff.toml`; pylint runs on all CPU cores (`--jobs=0`)
 
 ## [5.2.1] - 2026-12-20
 
@@ -965,5 +967,6 @@ This will load all necessary prices
 [5.1.0]: https://github.com/Geuthur/aa-skillfarm/compare/v5.0.0...v5.1.0 "v5.1.0"
 [5.2.0]: https://github.com/Geuthur/aa-skillfarm/compare/v5.1.0...v5.2.0 "v5.2.0"
 [5.2.1]: https://github.com/Geuthur/aa-skillfarm/compare/v5.2.0...v5.2.1 "v5.2.1"
-[in development]: https://github.com/Geuthur/aa-skillfarm/compare/v5.2.1...HEAD "In Development"
+[5.2.2]: https://github.com/Geuthur/aa-skillfarm/compare/v5.2.1...v5.2.2 "v5.2.2"
+[in development]: https://github.com/Geuthur/aa-skillfarm/compare/v5.2.2...HEAD "In Development"
 [report any issues]: https://github.com/Geuthur/aa-skillfarm/issues "report any issues"
